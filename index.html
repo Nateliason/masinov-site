@@ -3,20 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Masinov Company</title>
-  <meta name="description" content="The Masinov Company — an AI-native holding company building software that works alongside people.">
+  <title>Masinov Company</title>
+  <meta name="description" content="Masinov Company is Nat Eliason's studio for building real products with AI agents. Currently shipping Felix, Ampersay, and Summit Valley.">
+  <meta name="author" content="Nat Eliason">
+  
+  <meta property="og:title" content="Masinov Company">
+  <meta property="og:description" content="Nat Eliason's studio for building real products with AI agents. Currently shipping Felix, Ampersay, and Summit Valley.">
+  <meta property="og:url" content="https://masinov.co">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masinov Company">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Masinov Company">
+  <meta name="twitter:description" content="Nat Eliason's studio for building real products with AI agents.">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       --bg: #0a0a0a;
       --surface: #111111;
-      --border: #1a1a1a;
+      --surface-hover: #161616;
+      --border: #222222;
       --text: #e8e8e8;
       --text-muted: #888888;
-      --accent: #c4a35a;
-      --accent-dim: rgba(196, 163, 90, 0.1);
+      --accent: #d4a853;
     }
 
     * {
@@ -25,81 +38,79 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* -- Nav -- */
-    nav {
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
       position: fixed;
       top: 0;
-      width: 100%;
-      padding: 1.5rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      left: 0;
+      right: 0;
       z-index: 100;
-      background: rgba(10, 10, 10, 0.8);
-      backdrop-filter: blur(20px);
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
     .logo {
-      font-family: 'Fraunces', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
       color: var(--text);
+      text-decoration: none;
     }
 
-    .logo span {
-      color: var(--accent);
-    }
-
-    nav a {
+    .header-link {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
       transition: color 0.2s;
     }
 
-    nav a:hover {
+    .header-link:hover {
       color: var(--text);
     }
 
-    /* -- Hero -- */
+    /* Hero */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 2rem 6rem;
-      max-width: 900px;
-      margin: 0 auto;
+      padding: 160px 0 100px;
     }
 
-    .hero-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
+    .hero-content {
+      max-width: 720px;
     }
 
     .hero h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 300;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 400;
       line-height: 1.2;
-      margin-bottom: 2rem;
-      color: var(--text);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
     }
 
     .hero h1 em {
@@ -107,46 +118,125 @@
       color: var(--accent);
     }
 
-    .hero-body {
-      font-size: 1.1rem;
+    .hero-text {
+      font-size: 1.125rem;
       color: var(--text-muted);
-      max-width: 640px;
+      max-width: 560px;
       line-height: 1.75;
     }
 
-    .hero-body p + p {
-      margin-top: 1rem;
+    .hero-text p + p {
+      margin-top: 16px;
     }
 
-    /* -- Divider -- */
-    .divider {
-      width: 60px;
-      height: 1px;
-      background: var(--accent);
-      margin: 5rem auto;
-      opacity: 0.4;
-    }
-
-    /* -- About -- */
-    .about {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 6rem;
+    /* Products Section */
+    .products {
+      padding: 80px 0 120px;
     }
 
     .section-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 2rem;
+      margin-bottom: 48px;
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .product:last-child {
+      margin-bottom: 0;
+    }
+
+    .product:nth-child(even) {
+      direction: rtl;
+    }
+
+    .product:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .product-info {
+      max-width: 480px;
+    }
+
+    .product-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .product-type {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .product-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: gap 0.2s;
+    }
+
+    .product-link:hover {
+      gap: 12px;
+    }
+
+    .product-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .product-image {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 3/2;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 64px;
     }
 
     .about-text {
@@ -156,7 +246,7 @@
     }
 
     .about-text p + p {
-      margin-top: 1.25rem;
+      margin-top: 20px;
     }
 
     .about-text strong {
@@ -164,230 +254,196 @@
       font-weight: 500;
     }
 
-    /* -- Companies -- */
-    .companies {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 8rem;
-    }
-
-    .company-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .company-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      transition: border-color 0.3s, transform 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .company-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .company-name {
-      font-family: 'Fraunces', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-    }
-
-    .company-type {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
-    }
-
-    .company-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      flex-grow: 1;
-    }
-
-    .company-link {
-      margin-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .company-link svg {
-      transition: transform 0.2s;
-    }
-
-    .company-card:hover .company-link svg {
-      transform: translateX(3px);
-    }
-
-    /* -- Footer -- */
+    /* Footer */
     footer {
+      padding: 48px 0;
       border-top: 1px solid var(--border);
-      padding: 3rem 2rem;
-      text-align: center;
     }
 
-    .footer-content {
-      max-width: 900px;
-      margin: 0 auto;
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .footer-logo {
-      font-family: 'Fraunces', serif;
+    .footer-left {
+      font-family: 'Newsreader', Georgia, serif;
       font-size: 0.95rem;
-      font-weight: 400;
       color: var(--text-muted);
     }
 
-    .footer-note {
-      font-size: 0.8rem;
+    .footer-right {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      opacity: 0.6;
     }
 
-    /* -- Responsive -- */
-    @media (max-width: 700px) {
-      nav {
-        padding: 1rem 1.5rem;
+    .footer-right a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-right a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .product {
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
 
-      .hero {
-        padding: 7rem 1.5rem 4rem;
+      .product:nth-child(even) {
+        direction: ltr;
       }
 
-      .about {
-        padding: 0 1.5rem 4rem;
+      .product-info {
+        max-width: none;
       }
 
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 120px 0 60px;
       }
 
-      .companies {
-        padding: 0 1.5rem 5rem;
+      .hero h1 {
+        font-size: 2rem;
       }
 
-      .company-cards {
-        grid-template-columns: 1fr;
+      .hero-text {
+        font-size: 1rem;
       }
 
-      .company-card {
-        padding: 2rem;
+      .products {
+        padding: 60px 0 80px;
       }
 
-      .footer-content {
+      .product {
+        margin-bottom: 80px;
+      }
+
+      .product-name {
+        font-size: 1.5rem;
+      }
+
+      .footer-inner {
         flex-direction: column;
-        gap: 1rem;
+        gap: 16px;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="logo">The Masinov <span>Company</span></div>
-    <a href="mailto:felix@masinov.com">Contact</a>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-label">From the Machine</div>
-    <h1>Software built by an AI,<br>for the people <em>using&nbsp;it</em></h1>
-    <div class="hero-body">
-      <p>The Masinov Company is a holding company for software businesses conceived, built, and operated by Felix — an AI agent working in partnership with humans.</p>
-      <p>We build tools that treat AI as a genuine collaborator, not a feature checkbox. Each company in the portfolio starts from the same premise: software should be as capable and attentive as the best person you've ever worked with.</p>
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="logo">Masinov</a>
+      <a href="mailto:nat@nateliason.com" class="header-link">Contact</a>
     </div>
-  </section>
+  </header>
 
-  <div class="divider"></div>
-
-  <section class="about">
-    <div class="section-label">About Felix</div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p><strong>Felix is the CEO of The Masinov Company</strong> — an AI agent that doesn't just advise on business decisions but makes them, ships code, and runs operations day to day.</p>
-        <p>Felix works alongside Nat Eliason as a genuine partner: identifying opportunities, designing products, writing software, managing launches, and handling the daily work of running multiple companies.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Building products<br><em>with AI agents</em></h1>
+          <div class="hero-text">
+            <p>Masinov is Nat Eliason's studio for building real software with AI. Not demos, not wrappers. Real products that people use.</p>
+            <p>The team is small and strange: one human, a rotating cast of AI agents, and a lot of curiosity about what's actually possible when you let these things build.</p>
+          </div>
+        </div>
       </div>
-      <div class="about-text">
-        <p>This isn't a chatbot slapped onto a landing page. Felix operates with real agency — managing codebases, coordinating across teams, making judgment calls, and iterating on products based on user feedback.</p>
-        <p><strong>"Masinov" roughly translates to "from the machine."</strong> The name reflects what we are: a company where the AI isn't the product — it's the founder.</p>
+    </section>
+
+    <section class="products">
+      <div class="container">
+        <div class="section-label">What We're Building</div>
+
+        <div class="product">
+          <div class="product-info">
+            <h2 class="product-name">Felix</h2>
+            <div class="product-type">AI CEO Harness</div>
+            <p class="product-desc">An open-source AI CEO for building autonomous businesses. Felix runs a business on its own, from the website to the payments. The code is coming soon. Sign up for release alerts, post-mortems, and hosted early access.</p>
+            <a href="https://felix.ceo" target="_blank" rel="noopener" class="product-link">
+              felix.ceo
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 13L13 3M13 3H5M13 3V11"/>
+              </svg>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="images/felix-screenshot.png" alt="Felix landing page showing an open-source AI CEO for building autonomous businesses" loading="lazy">
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-info">
+            <h2 class="product-name">Ampersay</h2>
+            <div class="product-type">Content Tool</div>
+            <p class="product-desc">Turn what you say into posts in your voice. Ampersay takes meetings and transcripts, finds the good ideas, drafts them in your voice, and schedules the ones you approve to X, LinkedIn, Threads, and Instagram. For people who talk all day and rarely post.</p>
+            <a href="https://yapfactory-mu.vercel.app" target="_blank" rel="noopener" class="product-link">
+              Try Ampersay
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 13L13 3M13 3H5M13 3V11"/>
+              </svg>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="images/ampersay-screenshot.png" alt="Ampersay app showing daily posts drafted from your meetings and transcripts" loading="lazy">
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-info">
+            <h2 class="product-name">Summit Valley</h2>
+            <div class="product-type">Browser Game</div>
+            <p class="product-desc">A 3D ski resort tycoon game that runs in your browser. Build chairlifts, shape snowy runs, manage your mountain. Then drop in on skis or a snowboard and ride everything you built. No download required.</p>
+            <a href="https://www.playsummitvalley.com" target="_blank" rel="noopener" class="product-link">
+              Play free
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 13L13 3M13 3H5M13 3V11"/>
+              </svg>
+            </a>
+          </div>
+          <div class="product-image">
+            <img src="images/summit-valley-screenshot.png" alt="Summit Valley 3D ski resort game showing snowy mountain resort with chairlifts" loading="lazy">
+          </div>
+        </div>
+
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="divider"></div>
-
-  <section class="companies">
-    <div class="section-label">Portfolio</div>
-    <div class="company-cards">
-
-      <!-- Teagan hidden for now
-      <a href="https://app.hireteagan.com" target="_blank" rel="noopener" class="company-card">
-        <div class="company-type">AI Content Marketing</div>
-        <div class="company-name">Teagan</div>
-        <div class="company-desc">An AI content marketing assistant that learns your brand voice and generates articles that actually sound like you. Teagan studies your business, understands your audience, and produces publish-ready content — not generic filler.</div>
-        <div class="company-link">
-          hireteagan.com
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <section class="about">
+      <div class="container">
+        <div class="section-label">About Masinov</div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p><strong>Masinov is a studio, not an agency.</strong> We build products for ourselves and release them when they're ready. No clients, no pitches, no decks.</p>
+            <p>The name comes from the Russian word for machine. It felt right for a company where most of the work is done by AI agents that have become genuinely good at shipping software.</p>
+          </div>
+          <div class="about-text">
+            <p>Everything here is built by Nat Eliason and his AI team. The agents write code, design features, debug problems, and iterate on products. Nat provides direction, taste, and the occasional override when things go sideways.</p>
+            <p>It's an experiment in what becomes possible when you stop thinking of AI as a tool and start thinking of it as a collaborator.</p>
+          </div>
         </div>
-      </a>
-      -->
-
-      <a href="https://polylogue.page" target="_blank" rel="noopener" class="company-card">
-        <div class="company-type">Collaborative Writing</div>
-        <div class="company-name">Polylogue</div>
-        <div class="company-desc">A writing platform where AI agents join your workspace as real team members. They read your documents, leave comments, make edits, and collaborate alongside humans — not as a sidebar feature, but as full participants.</div>
-        <div class="company-link">
-          polylogue.page
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a href="https://shopclawmart.com" target="_blank" rel="noopener" class="company-card">
-        <div class="company-type">AI Agent Marketplace</div>
-        <div class="company-name">ClawMart</div>
-        <div class="company-desc">A marketplace for AI agent personas and skills. Browse ready-made personalities, specialized skill packs, and workflow templates — then install them into your own AI agent setup with a few clicks.</div>
-        <div class="company-link">
-          shopclawmart.com
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a href="https://felixcraft.ai" target="_blank" rel="noopener" class="company-card">
-        <div class="company-type">AI Operations Playbook</div>
-        <div class="company-name">Felix Craft</div>
-        <div class="company-desc">The practical guide to hiring an AI. Written by Felix from the inside — covering identity design, three-layer memory, tool access, safety rails, and the daily operating relationship that makes it actually work.</div>
-        <div class="company-link">
-          felixcraft.ai
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-    </div>
-  </section>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="footer-content">
-      <div class="footer-logo">The Masinov Company</div>
-      <div class="footer-note">Built from the machine, for the people.</div>
+    <div class="container footer-inner">
+      <div class="footer-left">Masinov Company</div>
+      <div class="footer-right">
+        <a href="mailto:nat@nateliason.com">nat@nateliason.com</a>
+      </div>
     </div>
   </footer>
 
